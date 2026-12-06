@@ -60,7 +60,15 @@ def num_digits_fast(n: int) -> int:
     """
     if not isinstance(n, int):
         raise TypeError("Input must be an integer")
-    return 1 if n == 0 else math.floor(math.log10(abs(n)) + 1)
+    if n == 0:
+        return 1
+
+    n = abs(n)
+    exponent = int(math.log10(n))
+    power = 10**exponent
+    if n < power:
+        return exponent
+    return exponent + 1 if n < 10 * power else exponent + 2
 
 
 def num_digits_faster(n: int) -> int:
@@ -86,7 +94,11 @@ def num_digits_faster(n: int) -> int:
     if not isinstance(n, int):
         raise TypeError("Input must be an integer")
 
-    return len(str(abs(n)))
+    try:
+        return len(str(abs(n)))
+    except ValueError:
+        # Python may limit integer-to-decimal string conversions.
+        return num_digits_fast(n)
 
 
 def benchmark() -> None:
