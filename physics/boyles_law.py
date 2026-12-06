@@ -18,15 +18,15 @@ Description :
     P = k*(1/V) ⇒ PV = k
 
     Boyle's law states that when the temperature of a given mass of confined gas is
-    constant,the product of its pressure and volume is also constant. When comparing the
-    same substance under two different sets of conditions, the law can be expressed as:
+    constant, the product of its pressure and volume is also constant. The law can
+    compare the same gas under two sets of conditions:
 
     P1V1 = P2V2
 
     Where,
 
     P1 is the initial pressure exerted by the gas in Pascals (P)
-    V1 is the initial volume occupied by the gas Litres (L)
+    V1 is the initial volume occupied by the gas in litres (L)
     P2 is the final pressure exerted by the gas Pascals (P)
     V2 is the final volume occupied by the gas Litres (L)
 
@@ -114,7 +114,7 @@ def find_target_variable(values: dict[str, float]) -> str:
 def boyles_law(values: dict[str, float]) -> dict[str, str]:
     """
 
-    Function calculates the the unknown pressure or volume using Boyle's law.
+    Calculate the unknown pressure or volume using Boyle's law.
     Function takes a dictionary as an input. It contains values for respective
     pressure and volumes and computes the required value and returns it as
     output
