@@ -112,6 +112,7 @@ def largest_square_area_in_matrix_top_down_approch_with_dp(
             dp_array[row][col] = sub_problem_sol
             return sub_problem_sol
         else:
+            dp_array[row][col] = 0
             return 0
 
     largest_square_area = [0]
@@ -176,7 +177,7 @@ def largest_square_area_in_matrix_bottom_up_space_optimization(
                 largest_square_area = max(current_row[col], largest_square_area)
             else:
                 current_row[col] = 0
-        next_row = current_row
+        current_row, next_row = next_row, current_row
 
     return largest_square_area
 
